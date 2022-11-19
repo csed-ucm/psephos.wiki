@@ -1,4 +1,3 @@
-## Ho
 
 
 ## Documentation Hosting
