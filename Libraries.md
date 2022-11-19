@@ -18,6 +18,7 @@ Framework that is build on top of fast-api to provide User functionality
 
 ## Pytest
  - https://fastapi.tiangolo.com/
+
 This library is used for unit testing. An alternative to default unit-testing package. The biggest difference between two libraries is that Pytest can run tests simultaneously for saving time. It supports [Fixtures](https://docs.pytest.org/en/6.2.x/fixture.html) and use testing asynchronous functions. Most importantly it comes almost ready out of the box with [FastAPI](https://fastapi.tiangolo.com/).
 
 ## Faker
