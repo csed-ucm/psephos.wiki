@@ -28,7 +28,34 @@ $ pytest tests/test_1_users.py
 In addition, test occasionally print out the information(custom messages) about the current test. By default pytest hides user output, this can be fixed with `-s` argument. 
 For example:
 
+```console
+$ pytest -s
+=============================== test session starts ================================
+platform linux -- Python 3.11.0, pytest-7.2.0, pluggy-1.0.0
+rootdir: /home/mpisman/Documents/PollingApp, configfile: pytest.ini, testpaths: tests
+plugins: trio-0.8.0, anyio-3.6.2, cov-4.0.0, Faker-15.3.2, asyncio-0.20.2
+asyncio: mode=Mode.AUTO
+collected 10 items
 
+tests/test_1_users.py
+
+TESTING:  Registering new user:  agilbert@ucmerced.edu
+INFO:     User 639e94f54c8775804e127b92 has registered.
+SUCCESS:  New user ha been registered:  agilbert@ucmerced.edu with id:  639e94f54c8775804e127b92
+.
+
+TESTING:  Attempting to register a new user with an existing email:  agilbert@ucmerced.edu
+SUCCESS:  The new user failed to register because email already exists:  agilbert@ucmerced.edu
+.
+
+TESTING:  Attempting to login with incorrect email
+SUCCESS:  The new user received a 404 "LOGIN_BAD_CREDENTIALS" error
+.
+
+TESTING:  Attempting to login with incorrect password
+SUCCESS:  The new user received a 404 "LOGIN_BAD_CREDENTIALS" error
+.
+```
 
 ### Naming convention
 
