@@ -21,6 +21,7 @@ This library is used for unit testing. An alternative to default unit-testing pa
 
 Pytest can be run on specific files or the whole directory:
 ```console
+$ pytest
 $ pytest .
 $ pytest tests/test_1_users.py
 ```
