@@ -45,6 +45,15 @@ FastAPI provides built-in functionality for testing API end point using pytest a
 
 This plugin produces coverage reports. Compared to just using coverage run this plugin has extras features, and works well out of the box with tox and other tools.
 
+### [Flake8](https://flake8.pycqa.org/en/latest/)
+
+Flake8 is a Python linter, which ensures that the code follows [pep8](https://pep8.org/) styling guide, such as spaces, indentation, etc.
+
+
+### [Mypy](http://mypy-lang.org/)
+
+Mypy is an optional static type checker for Python that aims to combine the benefits of dynamic (or "duck") typing and static typing. Mypy combines the expressive power and convenience of Python with a powerful type system and compile-time type checking. Mypy type checks standard Python programs; run them using any Python VM with basically no runtime overhead. It works very well with Pydantic plugin to make sure all the right types are used for functions and models.
+
 ### [Tox](https://tox.wiki/en/latest/)
 
 tox aims to automate and standardize testing in Python. It is a generic virtual environment management and test command line tool. tox allows us to create multiple virtual environments with different python versions and run multiple test, such as flake8, mypy, etc. Coupled with [tox-gh-actions](https://pypi.org/project/tox-gh-actions/). It becomes a powerful tool that can help testing project on various systems automatically using GitHub Actions.
@@ -57,14 +66,33 @@ This Library is used for generating random data such as names, email, address, e
 
 This libraries are used for building and deploying the package
 
-### [Distutils](https://docs.python.org/3/distutils/)
-
 ### [Setuptools](https://setuptools.pypa.io/)
 
-Setuptools provides powerful tools to handle package discovery, including support for namespace packages. 
+Setuptools provides powerful tools to handle package discovery, including support for namespace packages. It is built on top of [Distutils](https://docs.python.org/3/distutils/).
 GitHub action will use setuptools to install all dependencies required for testing.
 With an addition of [build](https://pypa-build.readthedocs.io) the application can be easily deployed to various systems as a package, which simplifies the installation.
 
+### [Build](https://pypa-build.readthedocs.io)
+
+A simple, correct PEP 517 build frontend. By default, a source distribution is built from source and a binary distribution (wheel) is built from the distribution. This is recommended as it will ensure the distribution can be used to build wheels.
+
 ```console
 $ python -m build .
+```
+
+The result of this command will be a tar ball with all the code required to install and run the application.
+
+### [Gunicorn](https://gunicorn.org/)
+
+Gunicorn 'Green Unicorn' is a Python WSGI HTTP Server for UNIX. It's a pre-fork worker model. The Gunicorn server is broadly compatible with various web frameworks, simply implemented, light on server resources, and fairly speedy.
+
+WSGI applications are a single, synchronous callable that takes a request and returns a response. This doesn’t allow for long-lived connections, like you get with long-poll HTTP or WebSocket connections, which WSGI doesn't support well. So we use uvicorn workers controlled by gunicorn process. Combination with NGINX as a reverse-proxy, it handles all of the connection and communication between client and the API application.
+
+### [Uvicorn](https://www.uvicorn.org/)
+
+Uvicorn is an ASGI web server implementation for Python. It supports HTTP/1.1 and WebSockets. However it has some limitations in terms of compatibility(The uvloop implementation provides greater performance, but is not compatible with Windows or PyPy) and for production deployment purposes. Although, the uvicorn can be used for development,  it is recommended to use Gunicorn for deployment,  
+
+```console x
+Run uvicorn --reload from the command line for local development.
+Run gunicorn -k uvicorn.workers.UvicornWorker for production.
 ```
