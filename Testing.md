@@ -1,6 +1,6 @@
 # Local Testing
 
-## Back End Testing
+## Back-End Testing
 
 ### [Pytest](https://docs.pytest.org/)
 
@@ -49,128 +49,7 @@ SUCCESS:  The new user received a 404 "LOGIN_BAD_CREDENTIALS" error
 .
 ```
 
-### Naming convention
-
-For pytest to recognize test files, the file name should have a prefix `test_`. By default, pytest runs test files in the alphabetical order, so to make test run in a specific order, the easiest solution is to name them as `test_ORDER_NAME`, where order is an integer, and name is a short description of the test.
-For instance:
-`./tests/test_1_users.py`
-`./tests/test_2_groups.py`
-
-### Pytest configuration
-
-The small configuration can found in `./pytest.ini`:
- - Sets pytest to use asyncio
- - Adds all files inside `./tests/` for testing
- - Specifies some common warning which should not be displayed
-
-### Fixtures
-
-Another file, `./tests/conftest.py`, provides fixtures for database use and asynhronous client to make requests in the same session. 
-
-Pytest Coverage
-We use [pytest-cov](https://pytest-cov.readthedocs.io/) to provide additional information of testing coverage in terms of code lines. Basically, the pytest keeps track of which lines of source code have been executed during tests. Ideally, the coverage should be near 100% on all files, which would indicate that all code has been tested in some way.
-
-Here is example of coverage report that will be provided at the end of each test:
-```
----------- coverage: platform linux, python 3.11.0-final-0 -----------
-Name                         Stmts   Miss  Cover
-------------------------------------------------
-app/__init__.py                  0      0   100%
-app/app.py                      24      0   100%
-app/config.py                   12      0   100%
-app/exceptions/__init__.py       1      0   100%
-app/exceptions/group.py         30     11    63%
-app/exceptions/user.py          19      9    53%
-------------------------------------------------
-TOTAL                          474    105    78%
-```
-In the example above, since some of the exceptions were not tested, we only got partial coverage.
-
-### [Faker](https://faker.readthedocs.io/)
-
-This Library is used for generating random data such as names, email, address, etc. It's useful for testing.
-
-```python
-fake = faker.Fake()
-print(fake.email)
-```
-
-### [Flake8](https://flake8.pycqa.org/en/latest/)
-
-Flake8 is a combination of tools that checks that files follow **pep8** styling format. The configuration can be specified inside `pyproject.toml`. The only difference I made from default configuration is maximum length of the line, the default value of 80 is too small for modern widescreens, so we use 120 instead. Otherwise the formatting becomes to tedious.
-
-After running, the tool will output a line number that needs to be fixed as well as short description of the error. Therefore, a successful run will have no output.
-
-Examples of erroneous run:
-
-```console
-$ flake8 app --max-line-length=120
-app/app.py:13:1: W293 blank line contains whitespace
-app/app.py:54:1: E302 expected 2 blank lines, found 0
-app/app.py:67:6: W292 no newline at end of file
-app/config.py:9:51: W291 trailing whitespace
-app/config.py:10:1: W293 blank line contains whitespace
-app/config.py:13:1: W293 blank line contains whitespace
-app/config.py:14:1: E302 expected 2 blank lines, found 1
-app/config.py:16:22: W292 no newline at end of file
-app/exceptions/__init__.py:1:1: F401 'app.exceptions.group' imported but unused
-app/exceptions/__init__.py:1:1: F401 'app.exceptions.user' imported but unused
-app/exceptions/__init__.py:1:39: W292 no newline at end of file
-app/models/user_manager.py:22:1: W293 blank line contains whitespace
-```
-
-## Mypy
-
-There are many good reasons to use typing in Python application. However, one of the bigger benefits comes from using Pydantic models. By defining types, Pydantic will automatically implement validation check, when you will try to set/update the value. If the type of value differs from the one you have defined before, Pydantic will raise an error. FastAPI further extends this functionality by using Pydantic models for schemas of HTTP requests and responses. Meaning, if a user will try to send data that does not follow the schema, they will get a *"422 Unprocessed entity"* error. Vise versa, if server will try to send a response that does not follow the schema, it will most likely fail due to exception. For this reason, typing is crucial in the fastAPI application.
-
-Mypy is a static type checker library for Python, which helps solve the issues described above. Coupled with Pydantic plugin it check all of the modes and function, and it manages nested types very well.
-
-On successful run you should get the following message.
-
-```console
-$ mypy app
-Success: no issues found in 20 source files
-```
-
-In case of any errors, the mypy will provide a detailed output. 
-
-```console
-$ mypy app
-app/utils/colored_dbg.py:1: error: Library stubs not installed for "colorama"  [import]
-app/utils/colored_dbg.py:1: note: Hint: "python3 -m pip install types-colorama"
-app/utils/colored_dbg.py:1: note: (or run "mypy --install-types" to install all missing stub packages)
-app/utils/colored_dbg.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
-app/mongo_db.py:2: error: Skipping analyzing "motor.motor_asyncio": module is installed, but missing library stubs or py.typed marker  [import]
-app/mongo_db.py:2: error: Skipping analyzing "motor": module is installed, but missing library stubs or py.typed marker  [import]
-app/routes/group.py:19: error: Module "app.schemas.user" has no attribute "UserID"  [attr-defined]
-app/tests/test_users.py:51: error: "Response" has no attribute "get"  [attr-defined]
-app/tests/test_groups.py:123: error: Value of type "Response" is not indexable  [index]
-```
-
-At times, third parties do a poor job of specifying types for parameters of functions and their return objects. In case of error/warning that is not fixable, you can place a comment on the same line causing error to ignore type check. 
-
-```python
-some_function()  # type: ignore
-```
-
-## Tox
-
-The configuration can be found in `tox.ini`
-
-At the end you should see a message indicating that tox has successfully ran all tests using 2 virtual environments(python
-3.10 and 3.11), and it also ran mypy and flake8. In case of any errors **tox** will let us know.
-
-```console
-  py310: OK (18.02=setup[5.09]+cmd[12.93] seconds)
-  py311: OK (17.10=setup[4.27]+cmd[12.83] seconds)
-  flake8: OK (3.95=setup[3.77]+cmd[0.18] seconds)
-  mypy: OK (4.19=setup[3.78]+cmd[0.41] seconds)
-  congratulations :) (43.31 seconds)
-```
-
-## Tests:
-
-### [Test User functionality](https://github.com/mike-pisman/PollingApp/blob/Development/tests/test_1_users.py):
+### Tests User functionality
 
 #### Test to see if the user can create an account
 
@@ -282,17 +161,141 @@ This test relies on the user functionality to be working correctly, and uses the
 6) The owner sends a request to get the group information (Fail)
 7) Validate: status is 404
 
-#### Postman Testing
+### Naming convention
 
-Postman provides a GUI for testing APIs. It is a great tool for front-end developers to test the API without having to learn the python and/or the back-end. 
+For pytest to recognize test files, the file name should have a prefix `test_`. By default, pytest runs test files in the alphabetical order, so to make test run in a specific order, the easiest solution is to name them as `test_ORDER_NAME`, where order is an integer, and name is a short description of the test.
+For instance:
+`./tests/test_1_users.py`
+`./tests/test_2_groups.py`
 
-## About
+### Pytest configuration
 
-## Tests
+The small configuration can found in `./pytest.ini`:
+ - Sets pytest to use asyncio
+ - Adds all files inside `./tests/` for testing
+ - Specifies some common warning which should not be displayed
 
-## Flows
+### Fixtures
 
-# GitHub Actions
+Another file, `./tests/conftest.py`, provides fixtures for database use and asynhronous client to make requests in the same session. 
 
-## Automated testing
+Pytest Coverage
+We use [pytest-cov](https://pytest-cov.readthedocs.io/) to provide additional information of testing coverage in terms of code lines. Basically, the pytest keeps track of which lines of source code have been executed during tests. Ideally, the coverage should be near 100% on all files, which would indicate that all code has been tested in some way.
 
+Here is example of coverage report that will be provided at the end of each test:
+```
+---------- coverage: platform linux, python 3.11.0-final-0 -----------
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+app/__init__.py                  0      0   100%
+app/app.py                      24      0   100%
+app/config.py                   12      0   100%
+app/exceptions/__init__.py       1      0   100%
+app/exceptions/group.py         30     11    63%
+app/exceptions/user.py          19      9    53%
+------------------------------------------------
+TOTAL                          474    105    78%
+```
+In the example above, since some of the exceptions were not tested, we only got partial coverage.
+
+### [Faker](https://faker.readthedocs.io/)
+
+This Library is used for generating random data such as names, email, address, etc. It's useful for testing.
+
+```python
+fake = faker.Fake()
+print(fake.email)
+```
+
+### [Flake8](https://flake8.pycqa.org/en/latest/)
+
+Flake8 is a combination of tools that checks that files follow **pep8** styling format. The configuration can be specified inside `pyproject.toml`. The only difference I made from default configuration is maximum length of the line, the default value of 80 is too small for modern widescreens, so we use 120 instead. Otherwise the formatting becomes to tedious.
+
+After running, the tool will output a line number that needs to be fixed as well as short description of the error. Therefore, a successful run will have no output.
+
+Examples of erroneous run:
+
+```console
+$ flake8 app --max-line-length=120
+app/app.py:13:1: W293 blank line contains whitespace
+app/app.py:54:1: E302 expected 2 blank lines, found 0
+app/app.py:67:6: W292 no newline at end of file
+app/config.py:9:51: W291 trailing whitespace
+app/config.py:10:1: W293 blank line contains whitespace
+app/config.py:13:1: W293 blank line contains whitespace
+app/config.py:14:1: E302 expected 2 blank lines, found 1
+app/config.py:16:22: W292 no newline at end of file
+app/exceptions/__init__.py:1:1: F401 'app.exceptions.group' imported but unused
+app/exceptions/__init__.py:1:1: F401 'app.exceptions.user' imported but unused
+app/exceptions/__init__.py:1:39: W292 no newline at end of file
+app/models/user_manager.py:22:1: W293 blank line contains whitespace
+```
+
+### [Mypy](http://mypy-lang.org/)
+
+There are many good reasons to use typing in Python application. However, one of the bigger benefits comes from using Pydantic models. By defining types, Pydantic will automatically implement validation check, when you will try to set/update the value. If the type of value differs from the one you have defined before, Pydantic will raise an error. FastAPI further extends this functionality by using Pydantic models for schemas of HTTP requests and responses. Meaning, if a user will try to send data that does not follow the schema, they will get a *"422 Unprocessed entity"* error. Vise versa, if server will try to send a response that does not follow the schema, it will most likely fail due to exception. For this reason, typing is crucial in the fastAPI application.
+
+Mypy is a static type checker library for Python, which helps solve the issues described above. Coupled with Pydantic plugin it check all of the modes and function, and it manages nested types very well.
+
+On successful run you should get the following message.
+
+```console
+$ mypy app
+Success: no issues found in 20 source files
+```
+
+In case of any errors, the mypy will provide a detailed output. 
+
+```console
+$ mypy app
+app/utils/colored_dbg.py:1: error: Library stubs not installed for "colorama"  [import]
+app/utils/colored_dbg.py:1: note: Hint: "python3 -m pip install types-colorama"
+app/utils/colored_dbg.py:1: note: (or run "mypy --install-types" to install all missing stub packages)
+app/utils/colored_dbg.py:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+app/mongo_db.py:2: error: Skipping analyzing "motor.motor_asyncio": module is installed, but missing library stubs or py.typed marker  [import]
+app/mongo_db.py:2: error: Skipping analyzing "motor": module is installed, but missing library stubs or py.typed marker  [import]
+app/routes/group.py:19: error: Module "app.schemas.user" has no attribute "UserID"  [attr-defined]
+app/tests/test_users.py:51: error: "Response" has no attribute "get"  [attr-defined]
+app/tests/test_groups.py:123: error: Value of type "Response" is not indexable  [index]
+```
+
+At times, third parties do a poor job of specifying types for parameters of functions and their return objects. In case of error/warning that is not fixable, you can place a comment on the same line causing error to ignore type check. 
+
+```python
+some_function()  # type: ignore
+```
+
+### [Tox](https://tox.wiki/en/latest/)
+
+tox aims to automate and standardize testing in Python. It is a generic virtual environment management and test command line tool. tox allows us to create multiple virtual environments with different python versions and run multiple test, such as flake8, mypy, etc. Coupled with [tox-gh-actions](https://pypi.org/project/tox-gh-actions/), it becomes a powerful tool that can help testing project on various systems automatically using GitHub Actions.
+
+The configuration can be found in `tox.ini`
+
+We use 2 Python versions(3.10 and 3.11) with the latest ubuntu image(this also has to be specified in `workflows`). However, other versions of python can be easily added, as well as, other operating systems. Tox creates a virtual environment for each python version and runs all tests inside of it. First it runs pytest, then flake8 and mypy.
+
+At the end of all tests, you should see a message indicating that tox has successfully ran all tests using 2 virtual environments(python
+3.10 and 3.11), and it also ran mypy and flake8. In case of any errors **tox** will let us know.
+
+```console
+  py310: OK (18.02=setup[5.09]+cmd[12.93] seconds)
+  py311: OK (17.10=setup[4.27]+cmd[12.83] seconds)
+  flake8: OK (3.95=setup[3.77]+cmd[0.18] seconds)
+  mypy: OK (4.19=setup[3.78]+cmd[0.41] seconds)
+  congratulations :) (43.31 seconds)
+```
+
+## Automated testing with [GitHub Actions](https://docs.github.com/en/actions)
+
+Github actions allow us to automatically run tests, update documentation, release new version of builds, and other.
+
+In our case, we use GitHub actions to run tox tests on every on pull request to the Development branch. This is a great way to ensure that the code is always in a working state before releasing a new version.
+
+The configuration can be found in `.github/workflows/python-app.yml`. The workflow will fail if any of the tests fail. As an indication of success or failure, you should see a green checkmark or a red cross next to the commit and a badge on the top of the README file in the Development branch.
+
+Like this: ![Tests](https://github.com/mike-pisman/PollingApp/actions/workflows/tests.yaml/badge.svg?branch=Development)
+
+## [Postman Testing](https://www.postman.com/use-cases/api-testing-automation/)
+
+Postman is a great tool for front-end developers. It can help with testing the API without having to learn the back-end. It provides a GUI for testing APIs called [flows](https://learning.postman.com/docs/postman-flows/flows-intro/flows-overview/).
+
+More testing with postman coming soon...
