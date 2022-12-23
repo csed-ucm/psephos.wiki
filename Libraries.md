@@ -49,7 +49,6 @@ This plugin produces coverage reports. Compared to just using coverage run this 
 
 Flake8 is a Python linter, which ensures that the code follows [pep8](https://pep8.org/) styling guide, such as spaces, indentation, etc.
 
-
 ### [Mypy](http://mypy-lang.org/)
 
 Mypy is an optional static type checker for Python that aims to combine the benefits of dynamic (or "duck") typing and static typing. Mypy combines the expressive power and convenience of Python with a powerful type system and compile-time type checking. Mypy type checks standard Python programs; run them using any Python VM with basically no runtime overhead. It works very well with Pydantic plugin to make sure all the right types are used for functions and models.
