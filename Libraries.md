@@ -1,114 +1,66 @@
-# About
+# Libraries
 
 This file lists the libraries used in this project with a link for the documentation, a short description, an explanation of use, and optional examples.
 
-# Python Libraries
+## Back-end developments Libraries
 
-## [FastAPI](https://fastapi.tiangolo.com/)
+### [FastAPI](https://fastapi.tiangolo.com/)
 
 FastAPI is a framework to create back-end server APIs, an alternative to [Flask](https://flask.palletsprojects.com/en/2.2.x/) or [Django](https://www.djangoproject.com/). Compared to other frameworks, it's minimal, yet provides most common functionalities for creating web API. FastAPI supports HTTP requests as well as web-sockets protocols, both of which are used in PollingApp project.  
-Important aspect of FastAPI is multi threading support of asynchronous tasks, which allows handling many requests simultaneously as well as scheduling heavy tasks to not conjugate the app flow. For those reason, this framework is a popular choice due to great performance(on part due to uvicorn event loop) as well as extensive [documention](https://fastapi.tiangolo.com/)
+Important aspect of FastAPI is multi threading support of asynchronous tasks, which allows handling many requests simultaneously as well as scheduling heavy tasks to not conjugate the app flow. For those reason, this framework is a popular choice due to great performance(on part due to uvicorn event loop) as well as extensive [documentation](https://fastapi.tiangolo.com/)
 
-## [Pydantic](https://docs.pydantic.dev)
+### [Pydantic](https://docs.pydantic.dev)
 
-## [FastApi Users](https://python-devtools.helpmanual.io/)
+FastAPI is built on top of Pydantic library, which provides data validation and settings management using Python type annotations. Pydantic also enforces type hints at runtime, and provides user friendly errors when data is invalid. The pydantic models are much improved Data classes in python. The improved functionality allows seamless use in all parts of web application. The schemas that define request and response formats are based on Pydantic model, as well as database schemas for storing data and much more. Lastly, Pydantic provides a mypy plugin to further assist validation of types.
 
-Framework that is build on top of fast-api to provide User functionality
+### [Beanie](https://beanie-odm.dev/)
 
-## [Pytest](https://fastapi.tiangolo.com/)
+Beanie - is an asynchronous Python object-document mapper (ODM) for MongoDB. It is based on async. version of Motor library. Data models are based on Pydantic models. When using Beanie each database collection has a corresponding Document that is used to interact with that collection. In addition to retrieving data, Beanie allows us to add, update, or delete documents from the collection as well.
 
-This library is used for unit testing. An alternative to default unit-testing package. The biggest difference between two libraries is that Pytest can run tests simultaneously for saving time. It supports [Fixtures](https://docs.pytest.org/en/6.2.x/fixture.html) and use testing asynchronous functions. Most importantly it comes almost ready out of the box with [FastAPI](https://fastapi.tiangolo.com/).
+### [FastApi Users](https://python-devtools.helpmanual.io/)
 
-Pytest can be run on specific files or the whole directory:
-```console
-$ pytest
-$ pytest .
-$ pytest tests/test_1_users.py
-```
+Framework that is build on top of FastAPI to provide User functionality. We use **beanie** version, to store user data in mongo database.
+The library provides class that manages various events like authentication, some predefined routes. It automatically stores and updates information in the database. The library also provides a basic User model(email, password), which  is further expanded  in `/models` directory(added first and last names, group lists, etc). Some users can take on a role of a **superuser**, that grants them right to change information of other users or delete accounts. **Super users** can be considered the managers of the server, for instance technical support.
 
-In addition, test occasionally print out the information(custom messages) about the current test. By default pytest hides user output, this can be fixed with `-s` argument. 
-For example:
+Predefined routing:
 
-```console
-$ pytest -s
-=============================== test session starts ================================
-platform linux -- Python 3.11.0, pytest-7.2.0, pluggy-1.0.0
-rootdir: /home/mpisman/Documents/PollingApp, configfile: pytest.ini, testpaths: tests
-plugins: trio-0.8.0, anyio-3.6.2, cov-4.0.0, Faker-15.3.2, asyncio-0.20.2
-asyncio: mode=Mode.AUTO
-collected 10 items
+- To Register
+- To Login
+- To Request a token and reset password
+- Basic CRUD routes to read, update, delete users, etc
 
-tests/test_1_users.py
+The routes will use schemas for requests and responses, which can be found in `app/schemas/user.py`
 
-TESTING:  Registering new user:  agilbert@ucmerced.edu
-INFO:     User 639e94f54c8775804e127b92 has registered.
-SUCCESS:  New user ha been registered:  agilbert@ucmerced.edu with id:  639e94f54c8775804e127b92
-.
+## Testing Libraries
 
-TESTING:  Attempting to register a new user with an existing email:  agilbert@ucmerced.edu
-SUCCESS:  The new user failed to register because email already exists:  agilbert@ucmerced.edu
-.
+This libraries are used for testing. Please check out the [Testing Wiki](https://github.com/mike-pisman/PollingApp/wiki/Testing) to learn more about the actual tests.
 
-TESTING:  Attempting to login with incorrect email
-SUCCESS:  The new user received a 404 "LOGIN_BAD_CREDENTIALS" error
-.
+### [Pytest](https://docs.pytest.org/)
 
-TESTING:  Attempting to login with incorrect password
-SUCCESS:  The new user received a 404 "LOGIN_BAD_CREDENTIALS" error
-.
-```
+Pytest is a software testing framework based on the Python programming language. It can be used to write various types of software tests, including unit tests, integration tests, end-to-end tests, and functional tests. Pytest has been described as a scalable framework with less boilerplate code. Its features include parametrized testing, fixtures, assert re-writing, and test filtering
 
-### Naming convention
+FastAPI provides built-in functionality for testing API end point using pytest and [httpx](https://www.python-httpx.org/) library to create a test client.
 
-For pytest to recognize test files, the file name should have a prefix `test_`. By default, pytest runs test files in the alphabetical order, so to make test run in a specific order, the easiest solution is to name them as `test_ORDER_NAME`, where order is an integer, and name is a short description of the test.
-For instance:
-`./tests/test_1_users.py`
-`./tests/test_2_groups.py`
+### [Pytest coverage](https://pytest-cov.readthedocs.io/)
 
-### Pytest configuration
+This plugin produces coverage reports. Compared to just using coverage run this plugin has extras features, and works well out of the box with tox and other tools.
 
-The small configuration can found in `./pytest.ini`:
- - Sets pytest to use asyncio
- - Adds all files inside `./tests/` for testing
- - Specifies some common warning which should not be displayed
+### [Tox](https://tox.wiki/en/latest/)
 
-### Fixtures
-Another file, `./tests/conftest.py`, provides fixtures for database use and asynhronous client to make requests in the same session. 
+tox aims to automate and standardize testing in Python. It is a generic virtual environment management and test command line tool. tox allows us to create multiple virtual environments with different python versions and run multiple test, such as flake8, mypy, etc. Coupled with [tox-gh-actions](https://pypi.org/project/tox-gh-actions/). It becomes a powerful tool that can help testing project on various systems automatically using GitHub Actions.
 
-### Pytest Coverage
-We use [pytest-cov](https://pytest-cov.readthedocs.io/) to provide additional information of testing coverage in terms of code lines. Basically, the pytest keeps track of which lines of source code have been executed during tests. Ideally, the coverage should be near 100% on all files, which would indicate that all code has been tested in some way.
-
-Here is example of coverage report that will be provided at the end of each test:
-```
----------- coverage: platform linux, python 3.11.0-final-0 -----------
-Name                         Stmts   Miss  Cover
-------------------------------------------------
-app/__init__.py                  0      0   100%
-app/app.py                      24      0   100%
-app/config.py                   12      0   100%
-app/exceptions/__init__.py       1      0   100%
-app/exceptions/group.py         30     11    63%
-app/exceptions/user.py          19      9    53%
-------------------------------------------------
-TOTAL                          474    105    78%
-```
-In the example above, since some of the exceptions were not tested, we only got partial coverage.
-
-Please check out [Testing Page](https://github.com/mike-pisman/PollingApp/wiki/Testing) to learn more about the actual tests.
-
-## [Faker](https://faker.readthedocs.io/)
+### [Faker](https://faker.readthedocs.io/)
 
 This Library is used for generating random data such as names, email, address, etc. It's useful for testing.
-```python
-fake = faker.Fake()
-print(fake.email)
-```
 
-## [Beanie](https://beanie-odm.dev/)
+## Distribution and packaging
 
-## [Distutils](https://docs.python.org/3/distutils/)
+This libraries are used for building and deploying the package
 
-## [Setuptools](https://setuptools.pypa.io/)
+### [Distutils](https://docs.python.org/3/distutils/)
+
+### [Setuptools](https://setuptools.pypa.io/)
+
 Setuptools provides powerful tools to handle package discovery, including support for namespace packages. 
 GitHub action will use setuptools to install all dependencies required for testing.
 With an addition of [build](https://pypa-build.readthedocs.io) the application can be easily deployed to various systems as a package, which simplifies the installation.
