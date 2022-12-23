@@ -1,10 +1,12 @@
 {
     "cSpell.words": [
         "Distutils",
+        "Gunicorn",
         "mypy",
         "Pydantic",
         "pytest",
         "Setuptools",
-        "uvicorn"
+        "uvicorn",
+        "WSGI"
     ]
 }
