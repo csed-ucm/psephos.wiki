@@ -1,0 +1,10 @@
+{
+    "cSpell.words": [
+        "Distutils",
+        "mypy",
+        "Pydantic",
+        "pytest",
+        "Setuptools",
+        "uvicorn"
+    ]
+}
