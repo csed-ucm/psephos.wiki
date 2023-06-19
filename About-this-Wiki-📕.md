@@ -1,7 +1,4 @@
+# This is API Documentation
 
-
-## Documentation Hosting
-
-For now, all the documentation regarding project development will reside in GitHub Wiki. The GitHub Wiki lacks some automation and CI/CD in regard to updating documentation. So, as the documentation expands, the documentation could be migrated to [Readthedocs](https://readthedocs.org/)
-
-
+The API repository WIKI pages are linked as submodule to Docs repository.
+Thus, any updates to WIKI should be synced with MkDocs.
