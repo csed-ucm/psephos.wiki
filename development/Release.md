@@ -1,4 +1,4 @@
-# Development
+# Project Build and Release
 
 ## Semantic Versioning
 
@@ -7,8 +7,7 @@ It is a set of rules that dictate how to increment the version number of a softw
 Semantic versioning is a way to communicate changes in a software package to users and developers.
 Example:
 
-
-Learn more about semantic versioning at https://semver.org/
+Learn more about semantic versioning at [semver.org](https://semver.org/)
 
 ## Docker
 
@@ -34,7 +33,13 @@ CMD ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "80"]
 docker run unipoll/api -e MONGODB_URI=<your connection string>
 ```
 
-## Python package
+## Docker Compose
+
+...
+
+
+## Building the Distribution
+
 To build the python package, run the following command:
 
 ```console
