@@ -4,35 +4,36 @@ This section will go over main components of the API and how to use them.
 
 ```mermaid
 flowchart LR
-    Accs(Accounts) --> A1(John)
+    Accs(Accounts) -----------> A1(John)
 
     Ws(Workspaces) --> W1(Workspace)
 
+    W1 --> W1Polls(Polls)
     W1 --> W1Gs(Groups) 
     W1 --> W1Ps(Policies)
-    W1 --> W1Ms(Members)
-    W1 --> W1Polls(Polls)
+    W1 --> W1Ms(Workspace \n Members)
+    
 
-    W1Gs --> G1(Group)
+    W1Gs -----> G1(Group A)
     G1 --> G1Ps(Policies)
     G1Ps ---> G1P1(John Group Policy)
-    G1 --> G1Ms(Members)
-    G1Ms -.-> W1M1(Member John)
-    G1P1 -.-> W1M1
-    
-    W1Ps --> W1P2(Group #1 Policy)
-    W1P2 -.-> G1
+    G1 --> G1Ms(Group Members)
+    G1Ms ----> W1M1(Member John)
+    G1P1 --> W1M1
+
+    W1Ps --> W1P2(Group A Policy)
+    W1P2 ----> G1
+    W1M1 --> A1
 
     W1Ps --> W1P1(John Workspace Policy)
-    %% W1P1 --> A1
 
-    W1Ms --> W1M1(Member John)
-    W1M1 -.-> W1P1
-    W1M1 --> A1
+    W1Ms ---------> W1M1(Member John)
+    W1P1 --------> W1M1
 
     W1Polls --> W1Poll1(Poll)
     W1Poll1 --> Poll1Ps(Policies)
-    Poll1Ps --> Poll1P1(Group #1 Policy)
+    Poll1Ps --> Poll1P1(Group A Policy)
+    Poll1P1 --> G1
 ```
 
 ## Accounts
