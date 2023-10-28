@@ -8,28 +8,27 @@ flowchart LR
 
     Ws(Workspaces) --> W1(Workspace)
 
-    W1 ---> W1Gs(Groups) 
-    W1 ---> W1Ps(Policies)
-    W1 ---> W1Ms(Members)
-    W1 ---> W1Polls(Polls)
+    W1 --> W1Gs(Groups) 
+    W1 --> W1Ps(Policies)
+    W1 --> W1Ms(Members)
+    W1 --> W1Polls(Polls)
 
     W1Gs --> G1(Group)
     G1 --> G1Ps(Policies)
     G1Ps ---> G1P1(John Group Policy)
     G1 --> G1Ms(Members)
-    G1Ms --> G1M1(Member John)
-    G1M1 -.-> G1P1
-    %% G1M1 ------> A1
+    G1Ms -.-> W1M1(Member John)
+    G1P1 -.-> W1M1
     
     W1Ps --> W1P2(Group #1 Policy)
-    G1 -.-> W1P2
+    W1P2 -.-> G1
 
-    W1Ps ---> W1P1(John Workspace Policy)
+    W1Ps --> W1P1(John Workspace Policy)
     %% W1P1 --> A1
 
     W1Ms --> W1M1(Member John)
     W1M1 -.-> W1P1
-    %% W1M1 -----> A1
+    W1M1 --> A1
 
     W1Polls --> W1Poll1(Poll)
     W1Poll1 --> Poll1Ps(Policies)
@@ -55,9 +54,39 @@ When user registers, an account is created for them.
 The API is organized around workspaces. Each workspace has its own set of groups, policies, members and polls.
 You can think of workspace as a separate organization, or a class, or simply an isolated environment. Every user can create a workspace and invite other users to it.
 
+```mermaid
+flowchart LR
+    Accs(Accounts) --------> A1(John)
+
+    Ws(Workspaces) --> W1(Workspace)
+
+    W1 ----> W1Polls(Polls)
+    W1 --> W1Gs(Groups) 
+    W1 ----> W1Ps(Policies)
+    W1 --> W1Ms(Members)
+    
+
+    W1Gs -----> G1(Group)
+    
+    W1Ps --> W1P2(Group Policy)
+    W1P2 ----> G1
+
+    W1Ps --> W1P1(John Policy)
+    W1P1 -.-> W1M1
+
+    W1Ms ---> W1M1(Member John)
+    W1M1 --> A1
+
+    W1Polls --> W1Poll1(Poll)
+    W1Poll1 --> Poll1Ps(Policies)
+    Poll1Ps --> Poll1P1(Group Policy)
+    Poll1P1 -.-> G1
+```
+
+
 **Class Definition**: 
 
-- `id` - Unique identifier of the workspace
+- `id` - Unique identifier of the workspace document
 - `name` - Name of the workspace, must be unique
 - `description` - Description of the workspace
 - `members` - List of members of the workspace
@@ -67,16 +96,39 @@ You can think of workspace as a separate organization, or a class, or simply an 
 
 ## Members
 
-When a user is invited to a workspace, they become a member of that workspace. Members can be assigned to groups. Each member has a unique policy which defines their permissions in the workspace. 
+When a user is invited to a workspace, they become a member of that workspace. Members can be assigned to groups. Each member has a unique policy in the workspace which defines their permissions in the workspace. 
 
-Similarly, groups also have members and policies. To become a member of a group, a user must first be a member of the workspace.
+Similarly, groups also have members and policies. To become a member of a group, a user must first be a member of the workspace. Each member of the group has a unique *Group* policy which defines their permissions in the group.
 
-***NOTE:***
-*For the moment, members are not implemented as a class in the API. They only represent a link to the account. In the future, members will be implemented as a class and stored in the database. They will store information about the account, policy, groups, etc.*
+Member class is used to link accounts to resources.
+
+**Class Definition**:
+
+- `id` - Unique identifier of the member document
+- `account` - Account of the member
+- `workspace` - Workspace the member belongs to
+- `groups` - List of groups the member belongs to
+- `policies` - List of policies of the member in the workspace/groups/polls
 
 ## Groups
 
 Groups allow you to organize members of the workspace. Each group has its own policy in the workspace which defines permissions of all members of that group. 
+
+```mermaid
+flowchart LR
+    Accs(Accounts) -------> A1(John)
+
+    G1(Group)
+    G1 ----> G1Ps(Policies)
+    G1 --> G1Ms(Members)
+    G1Ms ---> W1M1(Member John)
+    G1Ps --> G1P1(John Policy)
+    G1P1 --> W1M1
+
+    W1Ms(Workspace Memmber)
+    W1Ms ------> W1M1(Member John)
+    W1M1 --> A1
+```
 
 **Class Definition**: 
 
