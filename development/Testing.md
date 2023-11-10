@@ -179,7 +179,7 @@ The small configuration can found in `./pytest.ini`:
 
 Another file, `./tests/conftest.py`, provides fixtures for database use and asynhronous client to make requests in the same session. 
 
-Pytest Coverage
+### Pytest Coverage
 We use [pytest-cov](https://pytest-cov.readthedocs.io/) to provide additional information of testing coverage in terms of code lines. Basically, the pytest keeps track of which lines of source code have been executed during tests. Ideally, the coverage should be near 100% on all files, which would indicate that all code has been tested in some way.
 
 Here is example of coverage report that will be provided at the end of each test:
