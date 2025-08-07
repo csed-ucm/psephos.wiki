@@ -1,6 +1,6 @@
-# Psephos - University Polling API Documentation
+# Psephos Documentation
 
-Here you can find the API documentation for the various components of the University Polling API project.
+Here you can find the API documentation for the various components of the Psephos project.
 
 ## Project Goal
 
@@ -8,7 +8,7 @@ The main goal of the project is to provide a simple and easy to use API for deve
 
 ## Features
 - [x] RESTful API
-- [ ] WebSockets API
+- [x] WebSockets API
 - [x] Registration and Authentication
 - [x] Attribute Based Access Control
 - [x] User Management
