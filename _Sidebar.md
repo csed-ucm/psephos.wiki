@@ -1,7 +1,7 @@
 # Psephos Wiki
 
-[Home](index)
-[Change Log](CHANGELOG.md)
+[Home](./index)
+[Change Log](./CHANGELOG)
 
 ## Usage
 
