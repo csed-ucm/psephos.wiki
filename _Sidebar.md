@@ -7,12 +7,12 @@
 
 ## [Overview](./usage/Overview)
 ##  [Quick Start](/usage/Quick%20Start)
-[Authentication](./usage/Authentication)
-[Permissions](./usage/Permissions)
-[Configuration](./usage/Configuration)
-[Deployment](./usage/Deployment)
-[API Reference](./usage/API%20Reference)
-[OpenAPI](./usage/OpenAPI)
+### [Authentication](./usage/Authentication)
+### [Permissions](./usage/Permissions)
+### [Configuration](./usage/Configuration)
+### [Deployment](./usage/Deployment)
+### [API Reference](./usage/API%20Reference)
+### [OpenAPI](./usage/OpenAPI)
 
 # Development
 
