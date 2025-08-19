@@ -1,4 +1,4 @@
-**Auth Service** holds your FastAPI + pycasbin logic.
+**Auth Service** holds FastAPI + pycasbin logic.
 
 Casbin stores and evaluates policies, backed by a database (SQL via adapters like GORM, SQLX, etc.)
 
