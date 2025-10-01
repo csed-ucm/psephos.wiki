@@ -70,13 +70,13 @@ flowchart
     User{User} --> ClientApp
     ClientApp --- psephos
     psephos --- mongoDB
-    psephos ---- AuthApp
+    psephos ---- umacs
 
-    AuthApp --- OIDC
-    AuthApp --- Casbin
+    umacs --- OIDC
+    umacs --- Casbin
     Casbin --- DB_Casbin
-    AuthApp --- Redis
-    AuthApp --- Users
+    umacs --- Redis
+    umacs --- Users
     
 ```
 
