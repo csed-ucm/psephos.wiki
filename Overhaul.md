@@ -55,7 +55,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart
-    AuthApp
+    umacs
     Casbin[Casbin policy engine]
     DB_Casbin[(Policies and user Data <br> i.e. PostgreSQL)]
     Redis[Redis cache tokens]
