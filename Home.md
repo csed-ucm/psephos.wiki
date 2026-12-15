@@ -1,20 +1,21 @@
 # Psephos Documentation
 
-Here you can find the API documentation for the various components of the Psephos project.
+**Psephos** (Greek for *pebble* — the Ancient Greeks cast pebbles to vote) is an
+open-source backend for surveys and polling in academic research. It stores and
+manages the data and logic and exposes a RESTful API (HTTP or WebSockets) that is
+simple, extensible, and maintainable.
 
-## Project Goal
+> **Wiki home — the thin front door.** The expanded project docs (architecture,
+> infrastructure, roadmap, ADRs) live in the repository `docs/`, rendered by
+> [Zensical](https://zensical.org).
 
-The main goal of the project is to provide a simple and easy to use API for developing client applications. The API should be easy to extend and maintain. The project follows RESTful API design principles. You can connect using HTTP or WebSockets.
+## Quick links
 
-## Features
-- [x] RESTful API
-- [x] WebSockets API
-- [x] Registration and Authentication
-- [x] Attribute Based Access Control
-- [x] User Management
-- [x] Support for Groups and Organizations
-- [x] Creation and Management of Polls
-- [ ] ...
+*   **Docs site:** [https://csed-ucm.github.io/psephos/](https://csed-ucm.github.io/psephos/)
+*   **Repository:** [github.com/csed-ucm/psephos](https://github.com/csed-ucm/psephos)
+*   **Live API:** [api.unipoll.cc](https://api.unipoll.cc/) (Swagger `/docs`, ReDoc `/redoc`)
+*   **Discussions (ADRs proposed/accepted here):** [Discussions](https://github.com/csed-ucm/psephos/discussions)
+*   **Changelog:** [CHANGELOG](Changelog) (also [`CHANGELOG.md`](https://github.com/csed-ucm/psephos/blob/main/CHANGELOG.md))
 
 ## Quick Navigation
 
@@ -35,5 +36,9 @@ The main goal of the project is to provide a simple and easy to use API for deve
 - **[Testing](Testing)** - Run and write tests
 - **[Release Process](Release-Process)** - How to create releases
 
-### Resources
-- **[Changelog](Changelog)** - See what's new in each version
+## Notes for Copilot / agents
+
+*   Read `docs/adr/` **before** proposing architecture changes (MADR format, status in frontmatter).
+*   The README is intentionally thin — do **not** duplicate wiki/docs content there.
+*   Wiki updates happen through the wiki repo (`psephos.wiki.git`); sync via `scripts/wiki-sync.sh`.
+
